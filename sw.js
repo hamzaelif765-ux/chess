@@ -1,11 +1,10 @@
 // Service worker: precache everything, then serve cache-first so the app works offline.
 // Bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'split-chess-v1';
+const VERSION = 'split-chess-v2';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.json',
-  'lib/chess.js',
-  'stockfish/stockfish-19-lite-single.js', 'stockfish/stockfish-19-lite-single.wasm',
-  'icons/icon-192.png', 'icons/icon-512.png'
+  'chess.js',
+  'stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

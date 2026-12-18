@@ -1,6 +1,6 @@
 // Split Chess — main app. Plain ES module, no build step.
 // Engine: Stockfish (WASM, single-threaded) in a Web Worker, spoken to via UCI.
-import { Chess } from './lib/chess.js';
+import { Chess } from './chess.js';
 
 const $ = s => document.querySelector(s);
 const FILES = 'abcdefgh';
@@ -48,7 +48,7 @@ function sound(m) {
 let sf, engineReady = false, queued = [];
 const jobs = []; // one entry per 'go' sent; each 'bestmove' answers the oldest
 function initEngine() {
-  sf = new Worker('stockfish/stockfish-19-lite-single.js');
+  sf = new Worker('stockfish-19-lite-single.js');
   sf.onmessage = e => onEngine(String(e.data));
   sf.postMessage('uci'); sf.postMessage('isready');
 }
